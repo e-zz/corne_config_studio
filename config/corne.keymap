@@ -166,15 +166,15 @@
             layers = <2>;
         };
 
-        /* S+D+F (14+15+16) opens the mousemaster panel.
-           Three keys on the same hand: a normal typing burst never lands all three
-           within the 50ms combo window, so this is only reachable on purpose.
-           layers: base(0) and rotated base(7) only - NOT layer 5, because a
-           transparent panel opened from the native pointer layer would fall back
-           to &mmv instead of letters. MM is included so the same chord cancels it. */
+        /* Left-thumb pair 36+37 (lralt + momentary-PAD) opens the mousemaster panel.
+           Thumb positions never rotate in the shift world, so this single combo
+           covers base(0), rotated base(7) and MM itself (same chord cancels it) -
+           no shifted variant needed, unlike every letter-position combo.
+           NOT active on layer 5: a transparent panel opened from the native
+           pointer layer would fall back to &mmv instead of letters. */
         combo_mm_launcher {
             bindings = <&tog MM>;
-            key-positions = <14 15 16>;
+            key-positions = <36 37>;
             layers = <0 7 MM>;
             timeout-ms = <50>;
         };
@@ -477,7 +477,7 @@
         };
 
         /* mousemaster launcher panel.
-           Opened with the S+D+F chord (&tog MM), every key below fires one
+           Opened with the left-thumb pair 36+37 (&tog MM), every key below fires one
            F-key that mousemaster has bound as a direct mode trigger, then
            mm_launch drops back to the previous layer automatically.
            Everything else is &trans so i/j/k/l (and hint letters) keep
