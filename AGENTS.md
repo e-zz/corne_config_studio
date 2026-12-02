@@ -103,6 +103,8 @@ shift_layer 旋转后行0 = BKSP Y U I O P，行1 = `'` H J K L `;`，行2 = `/`
 - `&mmv_input_listener`：`input-processors = <&zip_xy_scaler 1 1>`，并定义 `precision_mode`（`layers = <6>` → x2 速度）
 - 层 5（kp_layer）右手区大量用 `&mmv`/`&msc`/`&mkp`，拇指行是鼠标三键：`&mkp LCLK`/`&mkp RCLK`/`&mkp MCLK`
 - 层 6（fast）是瞬时精度模式，靠 `&lm 6 LCTRL`（见下）
+- 进入层 5 的四种方式：左拇指 37 按住（`&u_lt PAD SPACE`，瞬时）、`Z+X+C`（26+27+28，`pad_launcher`，常驻开关，单手）、combo 23+35 / 25+13（旧入口，保留作备用）
+- ZMK v0.3 的 `&mmv` 已内置 MouseKeys 式加速：速度按 `max * (t / time-to-max-speed-ms)^acceleration-exponent` 递增，每 `trigger-period-ms`（默认 16ms）发一次报告；速度量级来自 keymap 顶部的 `ZMK_POINTING_DEFAULT_MOVE_VAL`（当前 1500）。**没有「初速度」概念**（从 0 起步），所以只能接近、不能完全等价 mousemaster 的曲线；要更接近就得在 `zephyr/` 里写自定义 input-processor（本仓库已是 ZMK module，`zephyr/module.yml` 存在）
 
 ## 自定义 behaviors（`/behaviors` 节点）
 
@@ -112,6 +114,7 @@ shift_layer 旋转后行0 = BKSP Y U I O P，行1 = `'` H J K L `;`，行2 = `/`
 - `sftcaps` — tap-dance：SHIFT/SHIFT/CAPSLOCK（300ms）
 - `lralt` — tap-dance：LALT/RALT/RA(GRAVE)（300ms）
 - `u_lt` — hold-tap：hold=`&mo` / tap=`&kp`，tap-preferred，300ms（如 `&u_lt PAD SPACE`）
+- `mm_launch` — macro-one-param：`&macro_tap &kp <参数>` 后立刻 `&macro_tap &tog MM`，即「发一个 F 键并退出 MM 面板」。**只能用在层 13 内**，且不要与 `&mo MM` / `&lt MM ...` 混用
 
 可跨层复用；新增层不需要新 behavior。
 
@@ -140,6 +143,23 @@ shift_layer 旋转后行0 = BKSP Y U I O P，行1 = `'` H J K L `;`，行2 = `/`
 | pad_launcher_shift | 26,27,28 (Z+X+C) | tog 12 (PAD_S) | 7-12 |
 
 **限制到 0-6 的原因**：这些 combo 的物理键在 shift_layer(7) 下含义改变（如 23+35 从 I+, 变成 U+N），会误触发。**`*_shift` 变体是字母忠实版**：位置取旋转后的字母位置（如 R1 上 O 在 pos 25，所以 togsys_shift 是 0,25,12），绑定指向旋转层，只在层 7-12 生效。改 base combo 位置时同步改其 shift 版。
+
+## 与 Windows mousemaster 的集成（层 13 = MM）
+
+Windows 侧配置在 `D:\ahk\mousemaster\mousemaster.properties`，键位说明见 `D:\ahk\mousemaster\KEYMAP.md`。
+
+- mousemaster 在 idle / normal-mode 绑定了直通键：`F14`=grid、`F15`=hint1、`F16`=选屏、`F17`=递归 hint、`F18`=ui-hint、`F19`=进 normal-mode；`F9`=键表（仅 normal-mode 内）
+- **`F13` 不能用**：`D:\ahk\global.ahk` 第 441 行 `F13::` 绑了「光标移到当前窗口中心」
+- 层 13 就是这些 F 键的面板：`S+D+F` 打开 → `A/S/D/F/G/Z` = F14/F15/F16/F17/F18/F19 → `mm_launch` 发键后自动退层
+- **层 13 不能长期驻留**：A/S/D/F/G/Z 一旦被占用，hint / 选屏就输不进字母了，所以面板键必须用 `mm_launch` 而不是 `&kp`
+- 从 idle 触发的 F14-F18 退出时走 `to.previous-mode-from-history-stack`，回到 idle 而不是卡在 normal-mode（normal 进的就回 normal）
+
+## 维护键（SYS 层 = 第 4 层）
+
+- 进入：`TAB(0) + LCTRL(24) + SHIFT(12)` 并击（shift 世界用 `0 + 25 + 12` → `SYS_S`）；退出用 `38+39`（`combo_def_layer`）
+- `38`（左拇指 LGUI 位）= `&bootloader`，`39`（右拇指 Enter 位）= `&bootloader`。**不要同时按 38+39**，那会被 `combo_def_layer` 吃成「回默认层」
+- 分体注意：keymap 只在主控（左半）上执行，在右半按 39 很可能重启的是**左半**。刷右半请直接双击该半 nice!nano 的复位键进 bootloader
+- `26`（Z 位）= `&studio_unlock`；`30`（B 位）= `&bl BL_TOG`
 
 ## ZMK Studio
 
