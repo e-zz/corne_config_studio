@@ -53,15 +53,28 @@ GitHub Actions 自动编译。本文件记录仓库结构、keymap 布局约定�
 10. `fun_shift_layer` — "FR"：fun 的旋转版
 11. `sys_shift_layer` — "SR"：sys 的旋转版
 12. `kp_shift_layer` — "KR"：kp 的旋转版
+13. `mm_layer` — "MM"：**mousemaster 入口面板**（`&tog 13` 打开，选完自动退出）。左手 A/S/D/F/G/Z = F14/F15/F16/F17/F18/F19，其余全 `&trans`，右手保持发字母好让 mousemaster 的 i/k/j/l 网格与 hint 生效
+
+**层 13 必须保持在最后一个节点**：追加层不破坏 0-12 的任何 `&tog`/`&lt`/`&lm`/combo `layers` 引用；若插到中间，全部编号会错位。
 
 **层 8-12（旋转变体）**：shift 模式下进入的所有层都必须是旋转版，否则右手错位一列。R1 上的层入口全部指向变体（pos 19 hold→KR、pos 39/13 hold→MR、pos 40 hold→FR、pos 32 hold→NR、combo→各 *_shift）。变体内部出口也旋转重指（`&tog NUM_S`/`&tog PAD_S`/`&tog FUN_S`），pos 41 = `&to 0`（一键回家）。fast 层(6)全 `&trans`，从 KR 里 `&lm 6 LCTRL` 直接复用，无需旋转版。
 
 ### 物理键位编号（42 键，Corne 与 Chipper42 一致）
 
-- 左半：行0-2 = 位置 0-17，拇指 = 18,19,20
-- 右半：行0-2 = 位置 21-38，拇指 = 39,40,41
-- 行顺序自上而下，列顺序从左到右。
+**编号按 ZMK 矩阵映射行优先排布：每行 12 键（左半 6 + 右半 6），拇指在最后 6 个位置。**
+依据 `zmk/v0.3.0/app/boards/shields/corne/corne.dtsi` 的 `default_transform`：
+
+```
+行0: 0-5   (左: TAB Q W E R T)      6-11  (右: Y U I O P BKSP)
+行1: 12-17 (左: SHIFT A S D F G)    18-23 (右: H J K L ; ')
+行2: 24-29 (左: CTRL SYM Z X C V)   30-35 (右: B N M , . /)
+拇指: 36-38 (左: lralt, u_lt PAD SPACE, LGUI)   39-41 (右: lt SYMBOL ENTER, lt 3 SPACE, tog 7)
+```
+
+- 左手 A/S/D/F/G/Z = 13/14/15/16/17/26；右手 I/J/K/L = 8/19/20/21。
 - 右半拇指：39 = `&lt SYMBOL ENTER`，40 = `&lt 3 SPACE`，**41 = `&tog 7`**（shift_layer 切换键，原为 `&kp RCTRL`）。
+- 左拇指：36 = `&lralt`，37 = `&u_lt PAD SPACE`，38 = `&kp LGUI`。
+- ⚠️ 旧版本本节写成「左半 0-17，拇指 18-20」，与固件实际映射不符，已按 transform 更正。
 
 ### 旋转规则（shift_layer 及全部 *_shift 变体，必须与 base 保持同步）
 
@@ -122,6 +135,9 @@ shift_layer 旋转后行0 = BKSP Y U I O P，行1 = `'` H J K L `;`，行2 = `/`
 | combo_mouse_layer_shift | 26,13 | tog 12 | **7-12** |
 | down/up/left/right | 31,32,33,34 | KP 数字 | 仅5 |
 | num_layer_eq | 15,16 | EQUAL | 仅2 |
+| combo_mm_launcher | 14,15,16 (S+D+F) | tog 13 | **0, 7, 13** |
+| pad_launcher | 26,27,28 (Z+X+C) | tog 5 (PAD) | 0-6 |
+| pad_launcher_shift | 26,27,28 (Z+X+C) | tog 12 (PAD_S) | 7-12 |
 
 **限制到 0-6 的原因**：这些 combo 的物理键在 shift_layer(7) 下含义改变（如 23+35 从 I+, 变成 U+N），会误触发。**`*_shift` 变体是字母忠实版**：位置取旋转后的字母位置（如 R1 上 O 在 pos 25，所以 togsys_shift 是 0,25,12），绑定指向旋转层，只在层 7-12 生效。改 base combo 位置时同步改其 shift 版。
 
