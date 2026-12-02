@@ -150,7 +150,7 @@ Windows 侧配置在 `D:\ahk\mousemaster\mousemaster.properties`，键位说明�
 
 - mousemaster 在 idle / normal-mode 绑定了直通键：`F14`=grid、`F15`=hint1、`F16`=选屏、`F17`=递归 hint、`F18`=ui-hint、`F19`=进 normal-mode；`F9`=键表（仅 normal-mode 内）
 - **`F13` 不能用**：`D:\ahk\global.ahk` 第 441 行 `F13::` 绑了「光标移到当前窗口中心」
-- 层 13 就是这些 F 键的面板：左拇指 **36+37**（lralt 位 + 瞬时PAD位）双键同击打开 → `A/S/D/F/G/Z` = F14/F15/F16/F17/F18/F19 → `mm_launch` 发键后自动退层；MM 开着时同击 36+37 再按一次退出
+- 层 13 就是这些 F 键的面板：左拇指 **36+37**（lralt 位 + 瞬时PAD位）双键同击打开 → `A/S/D/F/G/Z` = F14/F15/F16/F17/F18/F19 → `mm_launch` 发键后自动退层；退出还有两条路：同击 36+37，或按 **Esc 键位（pos 0，层内绑了 `&tog MM`）**
 - **层 13 不能长期驻留**：A/S/D/F/G/Z 一旦被占用，hint / 选屏就输不进字母了，所以面板键必须用 `mm_launch` 而不是 `&kp`
 - 从 idle 触发的 F14-F18 退出时走 `to.previous-mode-from-history-stack`，回到 idle 而不是卡在 normal-mode（normal 进的就回 normal）
 

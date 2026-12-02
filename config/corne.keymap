@@ -480,11 +480,12 @@
            Opened with the left-thumb pair 36+37 (&tog MM), every key below fires one
            F-key that mousemaster has bound as a direct mode trigger, then
            mm_launch drops back to the previous layer automatically.
-           Everything else is &trans so i/j/k/l (and hint letters) keep
-           sending real characters. Layer index must stay 13 = last node. */
+           Esc key (pos 0) exits the panel; everything else is &trans so
+           i/j/k/l (and hint letters) keep sending real characters.
+           Layer index must stay 13 = last node. */
         mm_layer {
             bindings = <
-&trans  &trans                  &trans                  &trans                  &trans                  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&tog MM  &trans                  &trans                  &trans                  &trans                  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &mm_launch F14          &mm_launch F15          &mm_launch F16          &mm_launch F17          &mm_launch F18          &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans                  &mm_launch F19          &trans                  &trans                  &trans                  &trans  &trans  &trans  &trans  &trans  &trans
                                                 &trans                  &trans                  &trans                  &trans  &trans  &trans
