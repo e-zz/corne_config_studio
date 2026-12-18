@@ -229,6 +229,21 @@
                 ;
         };
 
+        /* Drop only the active pointer layer before typing Mousemaster labels.
+         * Releasing an already released momentary layer cannot toggle it on. */
+        pad_jump: pad_jump {
+            compatible = "zmk,behavior-macro-two-param";
+            wait-ms = <0>;
+            tap-ms = <10>;
+            #binding-cells = <2>;
+            bindings
+                = <&macro_param_1to1>
+                , <&macro_release &mo MACRO_PLACEHOLDER>
+                , <&macro_param_2to1>
+                , <&macro_tap &kp MACRO_PLACEHOLDER>
+                ;
+        };
+
         /** One-shot launcher: tap the given key, then leave the mousemaster panel.
          * Only used inside layer MM, so the panel never stays on while hint
          * letters (A/S/D/F/G/Z) are needed.
@@ -370,8 +385,8 @@
 //         };
         kp_layer {
             bindings = <
-&kp TAB     &kp KP_DIVIDE    &trans          &mmv MOVE_UP       &trans             &kp KP_MULTIPLY  &trans    &msc SCRL_DOWN        &mmv MOVE_UP      &msc SCRL_UP      &trans   &trans
-&trans      &msc SCRL_DOWN   &mmv MOVE_LEFT  &mmv MOVE_DOWN     &mmv MOVE_RIGHT    &msc SCRL_UP     &trans    &mmv MOVE_LEFT        &mmv MOVE_DOWN    &mmv MOVE_RIGHT   &tog 2   &trans
+&kp TAB     &kp KP_DIVIDE    &trans          &mmv MOVE_UP       &kp K_CMENU        &kp KP_MULTIPLY  &pad_jump PAD F18    &msc SCRL_DOWN        &mmv MOVE_UP      &msc SCRL_UP      &trans   &trans
+&trans      &msc SCRL_DOWN   &mmv MOVE_LEFT  &mmv MOVE_DOWN     &mmv MOVE_RIGHT    &msc SCRL_UP     &pad_jump PAD F14    &mmv MOVE_LEFT        &mmv MOVE_DOWN    &mmv MOVE_RIGHT   &tog 2   &trans
 &lm 6 LCTRL &mkp MCLK           &trans          &kp F13            &mkp LCLK          &mkp RCLK        &kp F13   &kp LS(KP_SUBTRACT)   &kp KP_PLUS       &kp KP_SUBTRACT   &kp END  &tog 5
                                              &mt LALT AT           &trans               &trans           &mkp LCLK  &mkp RCLK     &mkp MCLK
             >;
@@ -467,8 +482,8 @@
             // working from the shifted kp layout — layer 6 is fully transparent so no rotated fast layer needed.
             // Internal exits: pos 32 → NR, pos 33 tog off. Pos 41 = home.
             bindings = <
-&kp TAB     &kp KP_DIVIDE    &trans          &mmv MOVE_UP       &trans             &kp KP_MULTIPLY  &trans    &trans  &msc SCRL_DOWN  &mmv MOVE_UP      &msc SCRL_UP      &trans
-&trans      &msc SCRL_DOWN   &mmv MOVE_LEFT  &mmv MOVE_DOWN     &mmv MOVE_RIGHT    &msc SCRL_UP     &trans    &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN    &mmv MOVE_RIGHT   &tog NUM_S
+&kp TAB     &kp KP_DIVIDE    &trans          &mmv MOVE_UP       &kp K_CMENU        &kp KP_MULTIPLY  &trans    &pad_jump PAD_S F18  &msc SCRL_DOWN  &mmv MOVE_UP      &msc SCRL_UP      &trans
+&trans      &msc SCRL_DOWN   &mmv MOVE_LEFT  &mmv MOVE_DOWN     &mmv MOVE_RIGHT    &msc SCRL_UP     &trans    &pad_jump PAD_S F14  &mmv MOVE_LEFT  &mmv MOVE_DOWN    &mmv MOVE_RIGHT   &tog NUM_S
 &lm 6 LCTRL &mkp MCLK        &trans          &kp F13            &mkp LCLK          &mkp RCLK        &tog PAD_S &kp F13  &kp LS(KP_SUBTRACT)  &kp KP_PLUS      &kp KP_SUBTRACT   &kp END
                                              &mt LALT AT           &trans               &trans           &mkp LCLK  &mkp RCLK     &to 0
             >;
