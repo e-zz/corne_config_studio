@@ -144,9 +144,11 @@ shift_layer 旋转后行0 = BKSP Y U I O P，行1 = `'` H J K L `;`，行2 = `/`
 
 **限制到 0-6 的原因**：这些 combo 的物理键在 shift_layer(7) 下含义改变（如 23+35 从 I+, 变成 U+N），会误触发。**`*_shift` 变体是字母忠实版**：位置取旋转后的字母位置（如 R1 上 O 在 pos 25，所以 togsys_shift 是 0,25,12），绑定指向旋转层，只在层 7-12 生效。改 base combo 位置时同步改其 shift 版。
 
-## 与 Windows mousemaster 的集成（PAD / PAD_S 和层 13 MM）
+## 与 Windows mousemaster 的集成（PAD、FUN、旋转变体和层 13 MM）
 
-- 按住左拇指 Space（37）进入 PAD / PAD_S。H（18 / 19）发 F14 打开 Grid，Y（6 / 7）发 F18 打开 UI。pad_jump 先释放当前鼠标层，避免常驻时拦截标签字母。R（4）为键盘菜单键 K_CMENU，保留鼠标层。
+- 按住左 Space（37）进 PAD / PAD_S，按住右 Space（40）进 FUN / FUN_S。以下按当前布局字母标记，旋转层跟随右半字母移动。
+- 左手 R / W / Z 和右手 U / O / N 分别触发 Grid（F14）、UI（F18）、选屏（F16）。左 Space + H / Y 保留 Grid / UI。pad_jump 只释放触发它的层，再发送功能键。输入标签前松开 Space。
+- 左手 Q / T、右手 P / L 分别为 Esc / 键盘菜单（K_CMENU），不自动退层。FUN 的句点键仍为菜单。PAD 原 Q / T 小键盘除号和乘号已移除。
 
 Windows 侧配置在 `D:\ahk\mousemaster\mousemaster.properties`，键位说明见 `D:\ahk\mousemaster\KEYMAP.md`。
 
